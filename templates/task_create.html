@@ -1,13 +1,223 @@
-{# templates/task_create.html #}
+
 {% extends 'base.html' %}
 
-{% block title %}Create Task{% endblock %}
+{% block title %}Create Task | TaskFlow{% endblock %}
 
 {% block content %}
-    <h1>Create Task</h1>
-    <form method="post" enctype="multipart/form-data">
+
+<style>
+    .create-header {
+        margin-bottom: 30px;
+    }
+
+    .create-header h1 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 30px;
+        font-weight: 700;
+        color: #25243a;
+        margin-bottom: 8px;
+    }
+
+    .create-header p {
+        color: #89889b;
+        font-size: 14px;
+    }
+
+    .create-breadcrumb {
+        font-size: 13px;
+        color: #9998aa;
+        margin-bottom: 18px;
+    }
+
+    .create-breadcrumb a {
+        color: #7165e9;
+        text-decoration: none;
+    }
+
+    .create-card {
+        background: #ffffff;
+        border: 1px solid #ececf3;
+        border-radius: 16px;
+        padding: 32px;
+        max-width: 850px;
+        box-shadow: 0 4px 20px rgba(37, 36, 58, 0.03);
+    }
+
+    .form-section-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: #25243a;
+        margin-bottom: 6px;
+    }
+
+    .form-section-description {
+        color: #9998aa;
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .task-form p {
+        margin-bottom: 20px;
+    }
+
+    .task-form label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #45445b;
+        margin-bottom: 9px;
+    }
+
+    .task-form input:not([type="checkbox"]):not([type="radio"]),
+    .task-form select,
+    .task-form textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #e6e5ef;
+        border-radius: 9px;
+        background: #fafaff;
+        color: #25243a;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        outline: none;
+        transition: 0.2s ease;
+    }
+
+    .task-form textarea {
+        min-height: 130px;
+        resize: vertical;
+    }
+
+    .task-form input:focus,
+    .task-form select:focus,
+    .task-form textarea:focus {
+        border-color: #7165e9;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(113, 101, 233, 0.1);
+    }
+
+    .task-form input[type="file"] {
+        background: #fafaff;
+    }
+
+    .task-form .helptext {
+        display: block;
+        color: #9998aa;
+        font-size: 12px;
+        margin-top: 6px;
+    }
+
+    .task-form ul.errorlist {
+        color: #dc5555;
+        font-size: 12px;
+        padding-left: 18px;
+        margin-top: 6px;
+    }
+
+    .form-divider {
+        border: none;
+        border-top: 1px solid #ececf3;
+        margin: 28px 0;
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .cancel-btn {
+        padding: 11px 22px;
+        border: 1px solid #e6e5ef;
+        border-radius: 9px;
+        color: #77768b;
+        background: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .cancel-btn:hover {
+        background: #f6f7fb;
+        color: #25243a;
+    }
+
+    .submit-btn {
+        padding: 11px 23px;
+        border: none;
+        border-radius: 9px;
+        background: #7165e9;
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .submit-btn:hover {
+        background: #5f53d2;
+        transform: translateY(-1px);
+    }
+
+    @media (max-width: 576px) {
+        .create-card {
+            padding: 22px 17px;
+        }
+
+        .form-actions {
+            flex-direction: column-reverse;
+        }
+
+        .form-actions a,
+        .form-actions button {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="create-header">
+
+    <div class="create-breadcrumb">
+        <a href="{% url 'task_list' %}">My Tasks</a>
+        / Create Task
+    </div>
+
+    <h1>Create New Task</h1>
+    <p>Add a new task and organize your work.</p>
+
+</div>
+
+<div class="create-card">
+
+    <div class="form-section-title">Task Information</div>
+    <div class="form-section-description">
+        Fill in the details below to create your task.
+    </div>
+
+    <form method="POST" enctype="multipart/form-data" class="task-form">
+
         {% csrf_token %}
+
         {{ form.as_p }}
-        <button type="submit" class="btn btn-primary">Create Task</button>
+
+        <hr class="form-divider">
+
+        <div class="form-actions">
+
+            <a href="{% url 'task_list' %}" class="cancel-btn">
+                Cancel
+            </a>
+
+            <button type="submit" class="submit-btn">
+                + Create Task
+            </button>
+
+        </div>
+
     </form>
+
+</div>
+
 {% endblock %}
