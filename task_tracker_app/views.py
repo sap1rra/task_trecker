@@ -1,10 +1,26 @@
 from django.shortcuts import redirect, render
-from task_tracker_app.forms import TaskForm
+from task_tracker_app.forms import CustomUserCreationForm, CustomAuthenticationForm, TaskForm
 from .models import Task, Comment
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.views import LoginView, LogoutView
+from django.contrib.auth.forms import UserCreationForm
 # Create your views here.
+
+class UserLoginView(LoginView):
+    template_name = 'login.html'
+    next_page = reverse_lazy('task_list')
+    form_class = CustomAuthenticationForm
+    
+    
+class RegisterView(CreateView):
+    template_name = 'register.html'
+    form_class = CustomUserCreationForm
+    success_url = reverse_lazy('login')
+    form_class = CustomUserCreationForm
+    
 
 class TaskListView(LoginRequiredMixin, ListView):
     model = Task
@@ -36,8 +52,8 @@ class TaskCreateView(LoginRequiredMixin, CreateView):
     success_url = reverse_lazy('task_list')
     form_class = TaskForm
     
-    def form_valid(self,form ):
-        self.instance.author = self.request.user
+    def form_valid(form ):
+        form.instance.author = form.request.user
         return super().form_valid(form)
     
 class TaskUpdateView(LoginRequiredMixin, UpdateView):

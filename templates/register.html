@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up | TaskFlow{% endblock %}
+
+{% block content %}
+
+<style>
+    .register-page {
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .register-card {
+        width: 100%;
+        max-width: 440px;
+        background: #ffffff;
+        border: 1px solid #ececf3;
+        border-radius: 16px;
+        padding: 38px;
+        box-shadow: 0 4px 20px rgba(37, 36, 58, 0.04);
+    }
+
+    .register-header {
+        margin-bottom: 30px;
+    }
+
+    .register-header h1 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: #25243a;
+        margin-bottom: 8px;
+    }
+
+    .register-header p {
+        color: #89889b;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .register-form p {
+        margin-bottom: 18px;
+    }
+
+    .register-form label {
+        display: block;
+        color: #45445b;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 9px;
+    }
+
+    .register-form input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #e6e5ef;
+        border-radius: 9px;
+        background: #fafaff;
+        color: #25243a;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        outline: none;
+        transition: 0.2s;
+    }
+
+    .register-form input:focus {
+        border-color: #7165e9;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(113, 101, 233, 0.1);
+    }
+
+    .register-form .helptext {
+        display: block;
+        color: #9998aa;
+        font-size: 11px;
+        margin-top: 6px;
+    }
+
+    .register-form ul {
+        color: #9998aa;
+        font-size: 11px;
+        padding-left: 18px;
+        margin-top: 6px;
+    }
+
+    .register-form .errorlist {
+        color: #dc5555;
+        font-size: 12px;
+    }
+
+    .register-error {
+        background: #fff0f0;
+        color: #c94e4e;
+        padding: 12px;
+        border-radius: 9px;
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .register-btn {
+        width: 100%;
+        padding: 13px;
+        background: #7165e9;
+        color: #ffffff;
+        border: none;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .register-btn:hover {
+        background: #5f53d2;
+        transform: translateY(-1px);
+    }
+
+    .register-footer {
+        text-align: center;
+        margin-top: 25px;
+        color: #89889b;
+        font-size: 13px;
+    }
+
+    .register-footer a {
+        color: #7165e9;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .register-footer a:hover {
+        color: #5f53d2;
+    }
+
+    @media (max-width: 576px) {
+        .register-card {
+            padding: 28px 22px;
+        }
+    }
+</style>
+
+<div class="register-page">
+    <div class="register-card">
+
+        <div class="register-header">
+            <h1>Create Account</h1>
+            <p>Sign up to start organizing your tasks.</p>
+        </div>
+
+        <form method="POST" class="register-form">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="register-error">
+                    Please check the information you entered.
+                </div>
+            {% endif %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="register-btn">
+                Create Account
+            </button>
+        </form>
+
+        <div class="register-footer">
+            Already have an account?
+            <a href="{% url 'login' %}">Log In</a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
