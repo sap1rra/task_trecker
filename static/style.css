@@ -1153,3 +1153,51 @@ a {
 
 
 
+/* COMMENT FORM */
+.comment-form {
+    margin-top: 20px;
+}
+
+.comment-form textarea {
+    width: 100%;
+    margin-bottom: 12px;
+    resize: vertical;
+}
+
+/* ADD COMMENT BUTTON */
+.submit-btn {
+    display: inline-block;
+    padding: 11px 22px;
+    background: #343a40;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.submit-btn:hover {
+    background: #50565c;
+}
+
+/* DELETE BUTTON */
+.delete-task-btn {
+    display: inline-block;
+    padding: 11px 22px;
+    background: #8f4545;
+    color: #ffffff;
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.delete-task-btn:hover {
+    background: #713535;
+    color: #ffffff;
+}

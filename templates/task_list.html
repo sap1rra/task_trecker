@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 
 {% block title %}My Tasks | TaskFlow{% endblock %}
@@ -128,6 +129,26 @@
                     {{ task.get_priority_display }}
                 </span>
 
+                <!-- TASK ACTIONS -->
+                <div class="task-actions">
+
+                    <a href="{% url 'task_detail' pk=task.pk %}"
+                       class="edit-task-btn">
+                        Comments
+                    </a>
+
+                    <a href="{% url 'task_edit' pk=task.pk %}"
+                       class="edit-task-btn">
+                        Edit
+                    </a>
+
+                    <a href="{% url 'task_delete' pk=task.pk %}"
+                       class="delete-task-btn">
+                        Delete
+                    </a>
+
+                </div>
+
             </div>
 
         </div>
@@ -138,7 +159,9 @@
             <div class="empty-icon">▤</div>
             <h3>No tasks yet</h3>
             <p>Start organizing your work by creating your first task.</p>
-            <a href="#" class="add-task-btn">+ Create your first task</a>
+            <a href="{% url 'task_create' %}" class="add-task-btn">
+                + Create your first task
+            </a>
         </div>
 
         {% endfor %}

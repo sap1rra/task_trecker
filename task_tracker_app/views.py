@@ -51,9 +51,9 @@ class TaskCreateView(LoginRequiredMixin, CreateView):
     template_name = 'task_create.html'
     success_url = reverse_lazy('task_list')
     form_class = TaskForm
-    
-    def form_valid(form ):
-        form.instance.author = form.request.user
+
+    def form_valid(self, form):
+        form.instance.author = self.request.user
         return super().form_valid(form)
     
 class TaskUpdateView(LoginRequiredMixin, UpdateView):
@@ -61,3 +61,8 @@ class TaskUpdateView(LoginRequiredMixin, UpdateView):
     template_name = 'task_create.html'
     success_url = reverse_lazy('task_list')
     form_class = TaskForm
+    
+class TaskDeleteView(LoginRequiredMixin, DeleteView):
+    model = Task
+    template_name = 'task_confirm_delete.html'
+    success_url = reverse_lazy('task_list')

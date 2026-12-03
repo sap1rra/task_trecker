@@ -1,9 +1,11 @@
+
 {% extends 'base.html' %}
 
 {% block title %}{{ task.title }} | TaskFlow{% endblock %}
 
 {% block content %}
 
+<!-- HEADER -->
 <header class="topbar">
     <div>
         <h1>Task Details</h1>
@@ -19,7 +21,6 @@
 </header>
 
 <!-- BREADCRUMB -->
-
 <div class="breadcrumb">
     <a href="{% url 'task_list' %}">My Tasks</a>
     <span>/</span>
@@ -27,9 +28,7 @@
 </div>
 
 <!-- TASK HEADER -->
-
 <section class="detail-header">
-
     <div class="detail-header-info">
         <span class="welcome-label">TASK INFORMATION</span>
 
@@ -47,29 +46,24 @@
     </div>
 
     <div class="detail-actions">
-        <a href="{% url 'task_update' task.id %}" class="edit-task-btn">
+        <a href="{% url 'task_edit' task.pk %}" class="edit-task-btn">
             Edit Task
         </a>
 
-        <a href="{% url 'task_delete' task.id %}" class="delete-task-btn">
+        <a href="{% url 'task_delete' task.pk %}" class="delete-task-btn">
             Delete
         </a>
     </div>
-
 </section>
 
-<!-- MAIN CONTENT -->
-
+<!-- TASK CONTENT -->
 <div class="detail-layout">
-
     <div class="detail-main">
 
         <!-- DESCRIPTION -->
-
         <section class="detail-card">
-
             <div class="detail-card-header">
-                <h3> <span>▤</span> Description</h3>
+                <h3><span>▤</span> Description</h3>
             </div>
 
             <div class="description-content">
@@ -79,13 +73,10 @@
                     <p class="muted-text">No description provided.</p>
                 {% endif %}
             </div>
-
         </section>
 
         <!-- ATTACHMENT -->
-
         <section class="detail-card">
-
             <div class="detail-card-header">
                 <h3><span>⌁</span> Attachment</h3>
             </div>
@@ -95,7 +86,9 @@
                     <div class="attachment-icon">↗</div>
 
                     <div class="attachment-info">
-                        <strong>{{ task.attachment.name|cut:"attachments/" }}</strong>
+                        <strong>
+                            {{ task.attachment.name|cut:"attachments/" }}
+                        </strong>
                         <p>Attached file</p>
                     </div>
 
@@ -106,22 +99,22 @@
             {% else %}
                 <p class="muted-text">No attachments available.</p>
             {% endif %}
-
         </section>
 
         <!-- COMMENTS -->
-
         <section class="detail-card">
 
             <div class="detail-card-header">
                 <h3><span>☰</span> Comments</h3>
-                <span class="comment-count">{{ task.comments.count }}</span>
+
+                <span class="comment-count">
+                    {{ task.comments.count }}
+                </span>
             </div>
 
+            <!-- COMMENTS LIST -->
             <div class="comments-list">
-
                 {% for comment in task.comments.all %}
-
                     <div class="comment-item">
 
                         <div class="comment-avatar">
@@ -129,109 +122,49 @@
                         </div>
 
                         <div class="comment-content">
-
                             <div class="comment-top">
                                 <strong>{{ comment.author.username }}</strong>
-                                <span>{{ comment.created_at|date:"M d, Y" }}</span>
                             </div>
 
                             <p>{{ comment.content }}</p>
 
                             {% if comment.attachment %}
-                                <a href="{{ comment.attachment.url }}" target="_blank" class="comment-attachment">
+                                <a href="{{ comment.attachment.url }}"
+                                   target="_blank"
+                                   class="comment-attachment">
                                     View attachment ↗
                                 </a>
                             {% endif %}
-
                         </div>
 
                     </div>
-
                 {% empty %}
-
                     <div class="empty-comments">
                         <p>No comments yet.</p>
                     </div>
-
                 {% endfor %}
-
             </div>
+
+            <!-- ADD COMMENT FORM -->
+            <form method="POST" class="comment-form">
+                {% csrf_token %}
+
+                <textarea
+                    name="content"
+                    class="form-control"
+                    placeholder="Write a comment..."
+                    rows="3"
+                    required
+                ></textarea>
+
+                <button type="submit" class="submit-btn">
+                    Add Comment
+                </button>
+            </form>
 
         </section>
 
     </div>
-
-    <!-- SIDEBAR INFORMATION -->
-
-    <aside class="detail-sidebar">
-
-        <section class="detail-card">
-
-            <div class="detail-card-header">
-                <h3>Task Information</h3>
-            </div>
-
-            <div class="info-item">
-                <span>Created by</span>
-                <strong>{{ task.author.username }}</strong>
-            </div>
-
-            <div class="info-item">
-                <span>Created at</span>
-                <strong>{{ task.created_at|date:"M d, Y" }}</strong>
-            </div>
-
-            <div class="info-item">
-                <span>Last updated</span>
-                <strong>{{ task.updated_at|date:"M d, Y" }}</strong>
-            </div>
-
-            <div class="info-item">
-                <span>Completed at</span>
-                <strong>
-                    {% if task.completed_at %}
-                        {{ task.completed_at|date:"M d, Y" }}
-                    {% else %}
-                        <span class="muted-text">Not completed</span>
-                    {% endif %}
-                </strong>
-            </div>
-
-        </section>
-
-        <!-- EXECUTORS -->
-
-        <section class="detail-card">
-
-            <div class="detail-card-header">
-                <h3>Executors</h3>
-                <span class="comment-count">{{ task.executors.count }}</span>
-            </div>
-
-            <div class="executors-list">
-
-                {% for executor in task.executors.all %}
-
-                    <div class="executor-item">
-                        <div class="executor-avatar">
-                            {{ executor.username|first|upper }}
-                        </div>
-
-                        <span>{{ executor.username }}</span>
-                    </div>
-
-                {% empty %}
-
-                    <p class="muted-text">No executors assigned.</p>
-
-                {% endfor %}
-
-            </div>
-
-        </section>
-
-    </aside>
-
 </div>
 
 {% endblock %}

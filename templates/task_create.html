@@ -34,6 +34,10 @@
         text-decoration: none;
     }
 
+    .create-breadcrumb a:hover {
+        text-decoration: underline;
+    }
+
     .create-card {
         background: #ffffff;
         border: 1px solid #ececf3;
@@ -181,7 +185,8 @@
 
     <div class="create-breadcrumb">
         <a href="{% url 'task_list' %}">My Tasks</a>
-        / Create Task
+        /
+        <a href="{% url 'task_create' %}">Create Task</a>
     </div>
 
     <h1>Create New Task</h1>
@@ -211,7 +216,11 @@
             </a>
 
             <button type="submit" class="submit-btn">
-                + Create Task
+                {% if object %}
+                    Update Task
+                {% else %}
+                    + Create Task
+                {% endif %}
             </button>
 
         </div>
