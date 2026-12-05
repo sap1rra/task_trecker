@@ -7,6 +7,7 @@ from django.urls import reverse_lazy
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView, LogoutView
 from django.contrib.auth.forms import UserCreationForm
+from .mixins import UserHasAccessMixin
 # Create your views here.
 
 class UserLoginView(LoginView):
@@ -31,7 +32,7 @@ class TaskListView(LoginRequiredMixin, ListView):
         task_list = Task.objects.filter(author=self.request.user)
         return task_list
 
-class TaskDetailView(LoginRequiredMixin, DetailView):
+class TaskDetailView(UserHasAccessMixin, DetailView):
     model = Task
     template_name = 'task_detail.html'
     context_object_name = 'task'
@@ -55,8 +56,8 @@ class TaskCreateView(LoginRequiredMixin, CreateView):
     def form_valid(self, form):
         form.instance.author = self.request.user
         return super().form_valid(form)
-    
-class TaskUpdateView(LoginRequiredMixin, UpdateView):
+
+class TaskUpdateView(UserHasAccessMixin, UpdateView):
     model = Task
     template_name = 'task_create.html'
     success_url = reverse_lazy('task_list')
